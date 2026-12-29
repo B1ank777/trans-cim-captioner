@@ -1,0 +1,13 @@
+experiment_name: scope_ablation
+base_hardware_config: configs/hardware/crosssim_nominal.yaml
+eval_split: karpathy_val_500
+limit: 500
+batch_size: 64
+decoding: greedy
+save_mapped_weights: false
+
+sweeps:
+  - name: mapping_scope
+    parameter: scope
+    values: [encoder_only, decoder_only, full_transformer]
+    seeds: [1, 2, 3]

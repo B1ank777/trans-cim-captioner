@@ -1,0 +1,59 @@
+# Unified single-factor ablation suite under a strictly consistent control baseline
+experiment_name: single_factor_ablations
+base_hardware_config: configs/hardware/crosssim_ideal.yaml
+eval_split: karpathy_val_500
+limit: 500
+batch_size: 64
+decoding: greedy
+save_mapped_weights: false
+
+sweeps:
+  - name: adc_bits
+    parameter: adc_bits
+    extra_overrides:
+      adc_model: QuantizerADC
+    values: [0, 12, 10, 8, 6, 4]
+    seeds: [42]
+
+  - name: dac_bits_fixed
+    parameter: dac_bits
+    extra_overrides:
+      dac_model: QuantizerDAC
+      dac_range_mode: fixed
+    values: [0, 12, 10, 8, 6, 4]
+    seeds: [42]
+
+  - name: dac_bits_power2_adaptive
+    parameter: dac_bits
+    extra_overrides:
+      dac_model: QuantizerDAC
+      dac_range_mode: power2_layer_wise
+    values: [0, 12, 10, 8, 6, 4]
+    seeds: [42]
+
+  - name: cell_bits
+    parameter: cell_bits
+    values: [0, 8, 6, 4, 3, 2]
+    seeds: [42]
+
+  - name: write_noise_std
+    parameter: write_noise_std
+    values: [0.0, 1.0e-4, 3.0e-4, 1.0e-3, 3.0e-3, 1.0e-2]
+    seeds: [1, 2, 3]
+
+  - name: read_noise_std
+    parameter: read_noise_std
+    values: [0.0, 1.0e-4, 3.0e-4, 1.0e-3, 3.0e-3, 1.0e-2]
+    seeds: [1, 2, 3]
+
+  - name: tile_size
+    parameter: tile_size
+    values: [64, 128, 256, 512]
+    seeds: [42]
+
+  - name: ir_drop_rp
+    parameter: rp_ohm
+    extra_overrides:
+      parasitics_enable: true
+    values: [0.0, 0.1, 0.5, 1.0, 2.0, 5.0]
+    seeds: [42]

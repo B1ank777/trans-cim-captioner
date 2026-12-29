@@ -1,0 +1,28 @@
+name: vit_small_dec6
+encoder:
+  timm_name: vit_small_patch16_224
+  pretrained: true
+  img_size: 224
+  patch_size: 16
+  d_model: 384
+  num_layers: 12
+  num_heads: 6
+  ffn_dim: 1536
+  dropout: 0.1
+  freeze_backbone: true
+decoder:
+  d_model: 384
+  num_layers: 6
+  num_heads: 6
+  ffn_dim: 1536
+  dropout: 0.1
+  activation: relu
+  norm_first: true
+  max_len: 30
+vocab:
+  vocab_size: 8192
+  min_freq: 5
+  pad_id: 0
+  bos_id: 1
+  eos_id: 2
+  unk_id: 3

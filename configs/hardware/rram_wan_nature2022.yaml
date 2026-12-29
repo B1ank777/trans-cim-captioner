@@ -1,0 +1,27 @@
+name: rram_wan_nature2022
+# Wan et al., Nature 2022 (NeuRRAM): requires Gmax <= 39.26 uS => Rmin >= 25.5 kOhm
+backend: crosssim
+scope: full_transformer
+tile_rows: 128
+tile_cols: 128
+core_style: BALANCED
+bias_rows: 0
+rmin: 2.6e4
+rmax: 2.6e6
+vread: 0.1
+cell_bits: 0
+adc_bits: 10
+adc_model: QuantizerADC
+dac_bits: 10
+dac_model: QuantizerDAC
+dac_range_mode: power2_layer_wise
+write_noise_model: RRAMWan
+write_noise_std: 1.0
+read_noise_model: NormalProportionalDevice
+read_noise_std: 1.0e-4
+drift_enable: false
+nonlinear_iv_enable: false
+parasitics_enable: true
+rp_row: 1.0
+rp_col: 1.0
+use_gpu: false

@@ -1,0 +1,66 @@
+# Unified 45nm CMOS End-to-End Energy & PPA Reference Configuration
+# Every item explicitly records its source, assumptions, and inclusion boundary.
+technology_node_nm: 45
+vdd_v: 1.0
+temperature_k: 300.0
+
+crossbar:
+  vread_v: 0.1
+  read_pulse_ns: 10.0
+  # Cell area factor in F^2 (e.g., 1T1R ~ 12-20 F^2; conservative 1T1R=16 F^2 at 45nm)
+  cell_area_f2: 16.0
+
+analog_peripherals:
+  # Default nominal values require explicit literature citation; never silently default to 0.
+  adc_unit_energy_pj: 1.0
+  adc_source: "45nm_SAR_ADC_literature_nominal_10b (Murmann/Andrulis/Zhang_DATE2024_anchored)"
+  adc_area_um2_per_unit: 1800.0
+  dac_unit_energy_pj: 0.1
+  dac_source: "45nm_capacitive_DAC_literature_nominal_10b"
+  dac_area_um2_per_unit: 180.0
+  digital_accum_energy_pj_per_op: 0.03
+  bias_add_energy_pj_per_op: 0.03
+  adaptive_shift_energy_pj_per_op: 0.005
+  dac_count_mode: multi_bit_voltage
+  dac_input_bits: 10
+
+digital_non_vmm_45nm:
+  # Source mode: "horowitz_45nm" or "rtl_measured" (Phase 5 Vivado/DC back-annotation slot)
+  source: horowitz_45nm
+  # Horowitz ISSCC 2014 45nm CMOS reference energies (pJ per op)
+  int8_mac_pj: 0.23
+  int16_mac_pj: 0.65
+  fp32_mac_pj: 4.6
+  int16_add_pj: 0.03
+  int16_mul_pj: 0.62
+  # Composite non-VMM op estimates derived from 45nm primitive counts (overrideable by rtl_measured)
+  layernorm_per_elem_pj: 0.45
+  softmax_per_elem_pj: 0.60
+  gelu_per_elem_pj: 0.35
+  relu_per_elem_pj: 0.01
+  embedding_lookup_per_elem_pj: 0.05
+  # Optional Phase 5 RTL measured overrides (set non-null to override analytical 45nm model)
+  rtl_measured_overrides_j_per_image:
+    layernorm: null
+    softmax: null
+    dynamic_attention: null
+    activation: null
+    adaptive_shift: null
+
+sram_cacti_45nm:
+  source: "CACTI_6.5_45nm_onchip_SRAM_reference"
+  # ~0.3-0.5 pJ/bit => ~2.4-4.0 pJ/byte for 64-256KB on-chip SRAM banks at 45nm
+  read_pj_per_byte: 3.0
+  write_pj_per_byte: 3.5
+
+boundaries:
+  included:
+    - "All 134 mapped static Linear layers (ViT Encoder + 6L Decoder + LM Head) crossbar core read energy (ngspice validated)"
+    - "ADC, DAC, tile partial-sum accumulation, bias add, power-of-2 adaptive DAC bit-shift"
+    - "All digital non-VMM ops: embedding, dynamic QK^T and Attn*V, softmax, LayerNorm, residual add, GELU/ReLU"
+    - "On-chip SRAM activation buffers and autoregressive KV Cache reads/writes"
+  excluded:
+    - "Off-chip DRAM access energy (PS/PL DDR4)"
+    - "Full-chip clock tree, PLL, I/O pad rings, PCB power rails"
+    - "Device programming/write energy (inference-only scope)"
+    - "MIPI camera sensor capture and host OS overhead"

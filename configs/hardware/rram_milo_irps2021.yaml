@@ -1,0 +1,27 @@
+name: rram_milo_irps2021
+# Milo et al., IEEE IRPS 2021: valid for G in [50, 225] uS (Rmin >= 4.45 kOhm, Rmax <= 20 kOhm), Vread <= 0.5V
+backend: crosssim
+scope: full_transformer
+tile_rows: 128
+tile_cols: 128
+core_style: BALANCED
+bias_rows: 0
+rmin: 9.1e3
+rmax: 1.6e4
+vread: 0.2
+cell_bits: 0
+adc_bits: 10
+adc_model: QuantizerADC
+dac_bits: 10
+dac_model: QuantizerDAC
+dac_range_mode: power2_layer_wise
+write_noise_model: RRAMMilo
+write_noise_std: 1.0
+read_noise_model: NormalProportionalDevice
+read_noise_std: 1.0e-4
+drift_enable: false
+nonlinear_iv_enable: true
+parasitics_enable: true
+rp_row: 1.0
+rp_col: 1.0
+use_gpu: false

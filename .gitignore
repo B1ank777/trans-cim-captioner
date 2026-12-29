@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# Data, Checkpoints & Large Experiment Artifacts
+data/
+runs/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.npy
+*.npz
+*.dat
+*.raw
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
